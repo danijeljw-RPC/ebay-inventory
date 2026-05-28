@@ -1,0 +1,24 @@
+{
+  "MachineType": "20N5S2M600",
+  "SerialNumber": "PC1XXXXX",
+  "Manufacturer": "Lenovo",
+  "Model": "ThinkPad T590",
+  "CPU": {
+    "Name": "Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz",
+    "Cores": "4",
+    "Threads": "8"
+  },
+  "RAM": {
+    "Total": "16 GB DDR4"
+  },
+  "Storage": {
+    "Drive1": "512GB SSD"
+  },
+  "OS": {
+    "Product": "Windows 10 Pro",
+    "DisplayVersion": "22H2"
+  },
+  "ConditionGrade": "Good",
+  "ConditionNote": "Some keyboard wear. Screen excellent.",
+  "GeneratedDate": "2024-01-15"
+}

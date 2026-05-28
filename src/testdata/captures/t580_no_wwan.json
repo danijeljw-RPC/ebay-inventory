@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-05-28T11:00:00Z",
+  "tool": {
+    "name": "inventory",
+    "version": "0.1.0",
+    "platform": "windows/amd64",
+    "capturedBy": "danijel"
+  },
+  "machine": {
+    "manufacturer": "Lenovo",
+    "model": "ThinkPad T580",
+    "systemSKUNumber": "20L9001MUS",
+    "machineType": "20L9",
+    "serial": "PF30ABCD",
+    "family": "ThinkPad",
+    "skuSource": "Win32_ComputerSystem.SystemSKUNumber"
+  },
+  "hardware": {
+    "cpu": {
+      "name": "Intel Core i5-8250U",
+      "cores": 4,
+      "threads": 8,
+      "maxClockMHz": 1600
+    },
+    "ram": {
+      "totalGiB": 15.89,
+      "readableGB": 16,
+      "moduleCount": 2
+    },
+    "storage": {
+      "disks": [
+        {
+          "index": 0,
+          "model": "SK hynix PC711 NVMe 512GB",
+          "sizeGiB": 476.94,
+          "sizeGB": 512,
+          "busType": "NVMe",
+          "mediaType": "SSD",
+          "isSystem": true
+        }
+      ]
+    },
+    "display": {
+      "sizeInches": 15.6,
+      "maxResolution": "1920x1080",
+      "refreshHz": 60,
+      "isTouchscreen": false,
+      "touchscreenDetected": false
+    },
+    "bluetooth": {"present": true},
+    "ethernet": {"present": true},
+    "battery": {"present": true, "designCapacitymWh": 24000, "fullChargeCapacitymWh": 22800, "healthPct": 95.0, "cycleCount": 48},
+    "webcam": {"present": true},
+    "features": {"keyboardBacklight": true, "fingerprintReader": true, "nfcReader": false}
+  },
+  "os": {
+    "product": "Windows 10 Pro",
+    "displayVersion": "22H2",
+    "build": 19045,
+    "shortName": "Win10 Pro"
+  },
+  "wwan": {
+    "wwanCapableChassisKnown": true,
+    "wwanAntennasDetected": null,
+    "wwanModemDetected": false,
+    "wwanSimSlotPresent": false,
+    "wwanSimInserted": false,
+    "wwanConfidence": "absent",
+    "wwanDevices": [],
+    "wwanOverride": null,
+    "wwanNotes": "PSREF confirms chassis supports WWAN option, but no WWAN modem or SIM slot detected. Unit likely shipped without WWAN card."
+  },
+  "condition": {
+    "grade": "Excellent",
+    "forPartsNotWorking": false,
+    "capturedAt": "2026-05-28T11:05:00Z",
+    "capturedBy": "danijel",
+    "parts": {
+      "lid": "Excellent",
+      "back": "Excellent",
+      "sides": "Excellent",
+      "keyboard": "Excellent",
+      "trackpad": "Excellent",
+      "screen": "Excellent"
+    }
+  },
+  "metadata": {
+    "enrichedAt": "2026-05-28T11:06:00Z",
+    "source": "github",
+    "modelFound": true,
+    "modelGenericName": "T580 ThinkPad (type 20L9, 20LA)",
+    "yearOfRelease": 2018,
+    "screenBrightnessNits": "220 / 250 / 300",
+    "wwanCapableChassisKnown": true,
+    "simSlotPotential": true
+  }
+}

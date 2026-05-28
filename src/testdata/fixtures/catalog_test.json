@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-28T00:00:00Z",
+  "models": {
+    "20L9001MUS": {
+      "sku": "20L9001MUS",
+      "machineType": "20L9",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "T580 ThinkPad (type 20L9, 20LA)",
+      "family": "ThinkPad T580",
+      "series": "T Series",
+      "releasedYear": 2018,
+      "screenBrightnessNits": "220 / 250 / 300",
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "simSlotPotential": true,
+      "touchscreenPotential": false,
+      "dimensions": {
+        "widthCm": 36.58,
+        "depthCm": 25.28,
+        "heightCm": 2.02,
+        "widthIn": 14.4,
+        "depthIn": 9.95,
+        "heightIn": 0.8
+      },
+      "weight": {
+        "kg": 1.95,
+        "lbs": 4.29,
+        "notes": "Starting at 1.95 kg for integrated graphics model"
+      }
+    },
+    "20XW001CAU": {
+      "sku": "20XW001CAU",
+      "machineType": "20XW",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "X1 Carbon 9th Gen ThinkPad (type 20XW, 20XX)",
+      "family": "ThinkPad X1 Carbon Gen 9",
+      "series": "X1 Series",
+      "releasedYear": 2021,
+      "screenBrightnessNits": "400 / 500",
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "simSlotPotential": true,
+      "touchscreenPotential": false,
+      "dimensions": {
+        "widthCm": 32.3,
+        "depthCm": 22.1,
+        "heightCm": 1.49,
+        "widthIn": 12.72,
+        "depthIn": 8.70,
+        "heightIn": 0.587
+      },
+      "weight": {
+        "kg": 1.13,
+        "lbs": 2.48,
+        "notes": "Starting at 1.13 kg"
+      }
+    },
+    "20S6S0WU00": {
+      "sku": "20S6S0WU00",
+      "machineType": "20S6",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "T15 Gen 1 ThinkPad (type 20S6, 20S7)",
+      "family": "ThinkPad T15 Gen 1",
+      "series": "T Series",
+      "releasedYear": 2020,
+      "screenBrightnessNits": "250 / 300 / 500",
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "simSlotPotential": true,
+      "touchscreenPotential": true
+    }
+  }
+}

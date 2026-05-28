@@ -1,0 +1,37 @@
+[
+  {
+    "Name": "Integrated Camera",
+    "Description": "Integrated Camera",
+    "DeviceID": "USB\\VID_04F2&PID_B627\\200901010001",
+    "ClassGuid": "{ca3e7ab9-b4c3-4ae6-8251-579ef933890f}",
+    "Status": "OK"
+  },
+  {
+    "Name": "IR Camera",
+    "Description": "IR Camera",
+    "DeviceID": "USB\\VID_04F2&PID_B64F\\200901010002",
+    "ClassGuid": "{ca3e7ab9-b4c3-4ae6-8251-579ef933890f}",
+    "Status": "OK"
+  },
+  {
+    "Name": "Synaptics WBDI Fingerprint Reader",
+    "Description": "Synaptics WBDI",
+    "DeviceID": "USB\\VID_06CB&PID_00A2\\ABC123",
+    "ClassGuid": "{53d29ef7-377c-4d14-864b-eb3a85769359}",
+    "Status": "OK"
+  },
+  {
+    "Name": "HID-compliant touch screen",
+    "Description": "HID-compliant touch screen",
+    "DeviceID": "HID\\VID_04F3&PID_2D4A&TOUCHSCREEN\\4&ABC",
+    "ClassGuid": "{745a17a0-74d3-11d0-b6fe-00a0c90f57da}",
+    "Status": "OK"
+  },
+  {
+    "Name": "Smart Card Reader",
+    "Description": "LNVNB161216-Smart Card Reader",
+    "DeviceID": "USB\\VID_0BDA&PID_0165\\SMARTCARD",
+    "ClassGuid": "{50dd5230-ba8a-11d1-bf5d-0000f805f530}",
+    "Status": "OK"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-05-28T12:00:00Z",
+  "tool": {
+    "name": "inventory",
+    "version": "0.1.0",
+    "platform": "windows/amd64",
+    "capturedBy": "danijel"
+  },
+  "machine": {
+    "manufacturer": "Lenovo",
+    "model": "ThinkPad T480",
+    "systemSKUNumber": "20L50012AU",
+    "machineType": "20L5",
+    "serial": "R90XXXXX",
+    "family": "ThinkPad",
+    "skuSource": "Win32_ComputerSystem.SystemSKUNumber"
+  },
+  "hardware": {
+    "cpu": {
+      "name": "Intel Core i5-8350U",
+      "cores": 4,
+      "threads": 8,
+      "maxClockMHz": 1700
+    },
+    "ram": {
+      "totalGiB": 15.89,
+      "readableGB": 16,
+      "moduleCount": 1
+    },
+    "storage": {
+      "disks": [
+        {
+          "index": 0,
+          "model": "Samsung MZALQ512HBLU-00BL2",
+          "sizeGiB": 476.94,
+          "sizeGB": 512,
+          "busType": "NVMe",
+          "mediaType": "SSD",
+          "isSystem": true
+        }
+      ]
+    },
+    "display": {
+      "sizeInches": 14.0,
+      "maxResolution": "1920x1080",
+      "refreshHz": 60,
+      "isTouchscreen": false,
+      "touchscreenDetected": false
+    },
+    "bluetooth": {"present": true},
+    "ethernet": {"present": true},
+    "battery": {"present": true, "designCapacitymWh": 24000, "fullChargeCapacitymWh": 19200, "healthPct": 80.0, "cycleCount": 312},
+    "webcam": {"present": true},
+    "features": {"keyboardBacklight": true, "fingerprintReader": true, "nfcReader": false}
+  },
+  "os": {
+    "product": "Windows 11 Pro",
+    "displayVersion": "23H2",
+    "build": 22631,
+    "shortName": "Win11 Pro"
+  },
+  "wwan": {
+    "wwanCapableChassisKnown": true,
+    "wwanAntennasDetected": null,
+    "wwanModemDetected": false,
+    "wwanSimSlotPresent": false,
+    "wwanSimInserted": false,
+    "wwanConfidence": "absent",
+    "wwanDevices": [],
+    "wwanOverride": null,
+    "wwanNotes": "PSREF confirms T480 (20L5) supports WWAN option, but no WWAN modem detected. The M.2 WWAN slot in chassis may be present but empty."
+  },
+  "condition": {
+    "grade": "Good",
+    "forPartsNotWorking": false,
+    "note": "Battery at 80% health — fair wear for age.",
+    "capturedAt": "2026-05-28T12:05:00Z",
+    "capturedBy": "danijel",
+    "parts": {
+      "lid": "Good",
+      "back": "Good",
+      "sides": "VeryGood",
+      "keyboard": "VeryGood",
+      "trackpad": "Good",
+      "screen": "Excellent"
+    }
+  },
+  "metadata": {
+    "enrichedAt": "2026-05-28T12:06:00Z",
+    "source": "github",
+    "modelFound": false,
+    "wwanCapableChassisKnown": true,
+    "simSlotPotential": true
+  }
+}

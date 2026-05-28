@@ -1,0 +1,8 @@
+{
+  "Name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+  "Description": "Intel(R) Wi-Fi 6 AX201 160MHz",
+  "AdapterType": "Wireless",
+  "AdapterTypeId": 9,
+  "MACAddress": "00:11:22:33:44:55",
+  "PNPDeviceID": "PCI\\VEN_8086&DEV_02F0&SUBSYS_00848086&REV_29\\4&ABC123&0&00E0"
+}

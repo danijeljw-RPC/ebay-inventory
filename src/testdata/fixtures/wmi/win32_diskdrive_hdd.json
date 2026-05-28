@@ -1,0 +1,15 @@
+{
+  "Caption": "ST1000LM035-1RK172",
+  "DeviceID": "\\\\.\\PHYSICALDRIVE0",
+  "FirmwareRevision": "SDM3",
+  "Index": 0,
+  "InterfaceType": "SCSI",
+  "Manufacturer": "(Standard disk drives)",
+  "MediaType": "Fixed hard disk media",
+  "Model": "ST1000LM035-1RK172",
+  "Name": "\\\\.\\PHYSICALDRIVE0",
+  "PNPDeviceID": "IDE\\DiskST1000LM035-1RK172____SDM3____\\5&2B1E50F8&0&0.0.0",
+  "SerialNumber": "WCC7K12345678",
+  "Size": 1000202273280,
+  "Status": "OK"
+}

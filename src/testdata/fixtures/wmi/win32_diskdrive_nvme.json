@@ -1,0 +1,15 @@
+{
+  "Caption": "Samsung MZNLN512HAJQ-000H1",
+  "DeviceID": "\\\\.\\PHYSICALDRIVE0",
+  "FirmwareRevision": "MAV21H3Q",
+  "Index": 0,
+  "InterfaceType": "SCSI",
+  "Manufacturer": "(Standard disk drives)",
+  "MediaType": "Fixed hard disk media",
+  "Model": "Samsung MZNLN512HAJQ-000H1",
+  "Name": "\\\\.\\PHYSICALDRIVE0",
+  "PNPDeviceID": "SCSI\\DISK&VEN_NVME&PROD_SAMSUNG_MZNLN512H\\4&2A90C92A&0&000000",
+  "SerialNumber": "S3EVNX0K123456",
+  "Size": 512105932800,
+  "Status": "OK"
+}

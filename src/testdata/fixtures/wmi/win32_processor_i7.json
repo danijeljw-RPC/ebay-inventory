@@ -1,0 +1,11 @@
+{
+  "Name": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "Description": "Intel64 Family 6 Model 142 Stepping 10",
+  "DeviceID": "CPU0",
+  "Manufacturer": "GenuineIntel",
+  "MaxClockSpeed": 1992,
+  "NumberOfCores": 4,
+  "NumberOfLogicalProcessors": 8,
+  "SocketDesignation": "U3E1",
+  "Caption": "Intel64 Family 6 Model 142 Stepping 10"
+}

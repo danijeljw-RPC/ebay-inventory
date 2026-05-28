@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-05-15T08:30:00Z",
+  "tool": {
+    "name": "inventory",
+    "version": "0.1.0",
+    "platform": "windows/amd64",
+    "capturedBy": "sanitized-operator"
+  },
+  "machine": {
+    "manufacturer": "Lenovo",
+    "model": "ThinkPad T580",
+    "systemSKUNumber": "20L9001MUS",
+    "machineType": "20L9",
+    "serial": "SANITIZED-001",
+    "family": "ThinkPad",
+    "hostname": "WORKSTATION-001",
+    "skuSource": "Win32_ComputerSystem.SystemSKUNumber"
+  },
+  "hardware": {
+    "cpu": {
+      "name": "Intel Core i7-8550U",
+      "cores": 4,
+      "threads": 8,
+      "maxClockMHz": 1992,
+      "socketDesignation": "U3E1"
+    },
+    "ram": {
+      "totalGiB": 15.89,
+      "readableGB": 16,
+      "moduleCount": 2,
+      "modules": [
+        {
+          "slot": 0,
+          "capacityGiB": 7.98,
+          "manufacturer": "Samsung",
+          "partNumber": "M471A1K43CB1-CTD",
+          "speedMHz": 2400,
+          "configuredSpeedMHz": 2400,
+          "deviceLocator": "ChannelA-DIMM0",
+          "bankLabel": "BANK 0",
+          "memoryType": "DDR4"
+        },
+        {
+          "slot": 1,
+          "capacityGiB": 7.91,
+          "manufacturer": "SK Hynix",
+          "partNumber": "HMA81GS6AFR8N-UH",
+          "speedMHz": 2400,
+          "configuredSpeedMHz": 2400,
+          "deviceLocator": "ChannelB-DIMM0",
+          "bankLabel": "BANK 2",
+          "memoryType": "DDR4"
+        }
+      ]
+    },
+    "gpus": [
+      {
+        "name": "Intel UHD Graphics 620",
+        "vendor": "Intel",
+        "driverVersion": "31.0.101.4146",
+        "isIntegrated": true
+      }
+    ],
+    "storage": {
+      "disks": [
+        {
+          "index": 0,
+          "model": "Samsung MZNLN512HAJQ-000H1",
+          "sizeGiB": 476.94,
+          "sizeGB": 512,
+          "busType": "NVMe",
+          "mediaType": "SSD",
+          "isSystem": true
+        }
+      ],
+      "systemDrive": {
+        "drive": "C:",
+        "fileSystem": "NTFS",
+        "sizeGiB": 476.94,
+        "freeGiB": 198.3
+      }
+    },
+    "display": {
+      "sizeInches": 15.6,
+      "widthMm": 344,
+      "heightMm": 193,
+      "maxResolution": "1920x1080",
+      "refreshHz": 60,
+      "isTouchscreen": false,
+      "touchscreenDetected": false
+    },
+    "wifi": {
+      "adapterName": "Intel Wireless-AC 8265",
+      "generation": "Wi-Fi 5",
+      "driverVendor": "Intel"
+    },
+    "bluetooth": {
+      "present": true,
+      "adapterName": "Intel Wireless Bluetooth"
+    },
+    "ethernet": {
+      "present": true,
+      "adapterName": "Intel Ethernet Connection (4) I219-V",
+      "speedMbps": 1000
+    },
+    "battery": {
+      "present": true,
+      "designCapacitymWh": 24000,
+      "fullChargeCapacitymWh": 22320,
+      "healthPct": 93.0,
+      "cycleCount": 88,
+      "chemistry": "LIon",
+      "source": "sources: Win32_Battery, BatteryStaticData, BatteryFullChargedCapacity, BatteryCycleCount"
+    },
+    "webcam": {
+      "present": true,
+      "deviceName": "Integrated Camera",
+      "deviceId": "USB\\VID_04F2&PID_B627"
+    },
+    "features": {
+      "keyboardBacklight": true,
+      "fingerprintReader": true,
+      "nfcReader": false,
+      "thunderboltPresent": false,
+      "smartCardReader": false,
+      "webcam": {
+        "detected": true,
+        "source": "Win32_PnPEntity[ImageClass]",
+        "name": "Integrated Camera"
+      },
+      "fingerprintDetail": {
+        "detected": true,
+        "source": "Win32_PnPEntity[BiometricClass]",
+        "name": "Synaptics WBDI Fingerprint Reader"
+      },
+      "backlitKeyboard": {
+        "detected": true,
+        "source": "LENOVO_KEYBOARD_LIGHT[WMI]",
+        "name": "Lenovo Keyboard Backlight"
+      }
+    }
+  },
+  "os": {
+    "product": "Windows 10 Pro",
+    "displayVersion": "22H2",
+    "version": "10.0.19045",
+    "build": 19045,
+    "ubr": 3570,
+    "shortName": "Win10 Pro"
+  },
+  "wwan": {
+    "wwanCapableChassisKnown": true,
+    "wwanAntennasDetected": null,
+    "wwanModemDetected": true,
+    "wwanSimSlotPresent": true,
+    "wwanSimInserted": false,
+    "wwanConfidence": "confirmed",
+    "wwanDevices": [
+      {
+        "deviceId": "USB\\VID_1199&PID_9091",
+        "name": "Sierra Wireless EM7455 Qualcomm Snapdragon X7 LTE-A",
+        "description": "Sierra Wireless EM7455 LTE-A",
+        "provider": "Sierra Wireless, Incorporated",
+        "manufacturer": "Sierra Wireless, Incorporated",
+        "type": "USB",
+        "vendorId": "1199",
+        "productId": "9091",
+        "driverState": "OK",
+        "confidenceLevel": "confirmed",
+        "detectionMethod": "Win32_PnPEntity+GetNetAdapter"
+      }
+    ],
+    "wwanOverride": null,
+    "wwanNotes": "Sierra Wireless EM7455 detected. SIM slot present, no SIM inserted."
+  },
+  "condition": {
+    "grade": "VeryGood",
+    "forPartsNotWorking": false,
+    "note": "Minor scuff on lid near hinge. Keyboard in excellent condition.",
+    "capturedAt": "2026-05-15T08:35:00Z",
+    "capturedBy": "sanitized-operator",
+    "parts": {
+      "lid": "Good",
+      "back": "VeryGood",
+      "sides": "VeryGood",
+      "keyboard": "Excellent",
+      "trackpad": "Excellent",
+      "screen": "Excellent"
+    }
+  },
+  "metadata": {
+    "enrichedAt": "2026-05-15T08:36:00Z",
+    "enrichedBy": "inventory/0.1.0",
+    "source": "github",
+    "modelFound": true,
+    "manufacturer": "Lenovo",
+    "modelGenericName": "T580 ThinkPad (type 20L9, 20LA)",
+    "yearOfRelease": 2018,
+    "screenBrightnessNits": "220 / 250 / 300",
+    "wwanCapableChassisKnown": true,
+    "simSlotPotential": true,
+    "touchscreenPotential": false
+  },
+  "listing": {
+    "title": "Lenovo ThinkPad T580 - Core i7-8550U / 16GB DDR4 / 512GB NVMe SSD / Win10 Pro",
+    "subtitle": "15.6&quot; 1920x1080 &bull; Intel UHD 620 &bull; WWAN LTE &bull; Windows 10 Pro 22H2",
+    "included": [
+      "Laptop only",
+      "Generic 65W USB-C AU Power adapter / charger"
+    ],
+    "shipping": {
+      "freePostLabel": "Free Parcel Post (Australia Post)",
+      "expressPostLabel": "Express Post (Australia Post)",
+      "expressPostFeeAUD": 23.00,
+      "localPickupAvailable": true,
+      "localPickupLocation": "Newtown, NSW"
+    }
+  }
+}

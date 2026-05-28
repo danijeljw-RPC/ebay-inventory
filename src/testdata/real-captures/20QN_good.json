@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-05-20T11:15:00Z",
+  "tool": {
+    "name": "inventory",
+    "version": "0.1.0",
+    "platform": "windows/amd64",
+    "capturedBy": "sanitized-operator"
+  },
+  "machine": {
+    "manufacturer": "Lenovo",
+    "model": "ThinkPad X390 Yoga",
+    "systemSKUNumber": "20NQS05A00",
+    "machineType": "20NQ",
+    "serial": "SANITIZED-002",
+    "family": "ThinkPad",
+    "hostname": "WORKSTATION-002",
+    "skuSource": "Win32_ComputerSystem.SystemSKUNumber"
+  },
+  "hardware": {
+    "cpu": {
+      "name": "Intel Core i5-8265U",
+      "cores": 4,
+      "threads": 8,
+      "maxClockMHz": 1600,
+      "socketDesignation": "U3E1"
+    },
+    "ram": {
+      "totalGiB": 15.89,
+      "readableGB": 16,
+      "moduleCount": 1,
+      "modules": [
+        {
+          "slot": 0,
+          "capacityGiB": 15.89,
+          "manufacturer": "Samsung",
+          "partNumber": "K4EBE304EB-EGCG",
+          "speedMHz": 2133,
+          "configuredSpeedMHz": 2133,
+          "deviceLocator": "ChannelA-DIMM0",
+          "bankLabel": "BANK 0",
+          "memoryType": "LPDDR3"
+        }
+      ]
+    },
+    "gpus": [
+      {
+        "name": "Intel UHD Graphics 620",
+        "vendor": "Intel",
+        "driverVersion": "27.20.100.8681",
+        "isIntegrated": true
+      }
+    ],
+    "storage": {
+      "disks": [
+        {
+          "index": 0,
+          "model": "Samsung MZNLN256HAJQ-000H1",
+          "sizeGiB": 238.47,
+          "sizeGB": 256,
+          "busType": "NVMe",
+          "mediaType": "SSD",
+          "isSystem": true
+        }
+      ],
+      "systemDrive": {
+        "drive": "C:",
+        "fileSystem": "NTFS",
+        "sizeGiB": 238.47,
+        "freeGiB": 102.1
+      }
+    },
+    "display": {
+      "sizeInches": 13.3,
+      "widthMm": 294,
+      "heightMm": 165,
+      "maxResolution": "1920x1080",
+      "refreshHz": 60,
+      "isTouchscreen": true,
+      "touchscreenDetected": true
+    },
+    "wifi": {
+      "adapterName": "Intel Wireless-AC 9560",
+      "generation": "Wi-Fi 5",
+      "driverVendor": "Intel"
+    },
+    "bluetooth": {
+      "present": true,
+      "adapterName": "Intel Wireless Bluetooth"
+    },
+    "ethernet": {
+      "present": false
+    },
+    "battery": {
+      "present": true,
+      "designCapacitymWh": 51000,
+      "fullChargeCapacitymWh": 44880,
+      "healthPct": 88.0,
+      "cycleCount": 201,
+      "chemistry": "LIon",
+      "source": "sources: Win32_Battery, BatteryStaticData, BatteryFullChargedCapacity, BatteryCycleCount"
+    },
+    "webcam": {
+      "present": true,
+      "deviceName": "Integrated Camera",
+      "deviceId": "USB\\VID_04F2&PID_B5AB"
+    },
+    "features": {
+      "keyboardBacklight": true,
+      "fingerprintReader": true,
+      "nfcReader": false,
+      "thunderboltPresent": false,
+      "smartCardReader": false,
+      "webcam": {
+        "detected": true,
+        "source": "Win32_PnPEntity[ImageClass]",
+        "name": "Integrated Camera"
+      },
+      "touchscreen": {
+        "detected": true,
+        "source": "Win32_PnPEntity[HIDClass]",
+        "name": "HID-compliant touch screen"
+      },
+      "fingerprintDetail": {
+        "detected": true,
+        "source": "Win32_PnPEntity[BiometricClass]",
+        "name": "Synaptics WBDI Fingerprint Reader"
+      },
+      "backlitKeyboard": {
+        "detected": true,
+        "source": "LENOVO_KEYBOARD_LIGHT[WMI]",
+        "name": "Lenovo Keyboard Backlight"
+      }
+    }
+  },
+  "os": {
+    "product": "Windows 10 Pro",
+    "displayVersion": "22H2",
+    "version": "10.0.19045",
+    "build": 19045,
+    "ubr": 3803,
+    "shortName": "Win10 Pro"
+  },
+  "wwan": {
+    "wwanCapableChassisKnown": null,
+    "wwanAntennasDetected": null,
+    "wwanModemDetected": false,
+    "wwanSimSlotPresent": false,
+    "wwanSimInserted": false,
+    "wwanConfidence": "absent",
+    "wwanDevices": [],
+    "wwanOverride": null,
+    "wwanNotes": "No WWAN hardware detected. No WWAN metadata available for this SKU."
+  },
+  "condition": {
+    "grade": "Good",
+    "forPartsNotWorking": false,
+    "note": "Light wear on lid and keyboard. Screen in excellent condition. Touchscreen fully functional.",
+    "capturedAt": "2026-05-20T11:20:00Z",
+    "capturedBy": "sanitized-operator",
+    "parts": {
+      "lid": "Good",
+      "back": "Good",
+      "sides": "Good",
+      "keyboard": "Good",
+      "trackpad": "VeryGood",
+      "screen": "Excellent"
+    }
+  },
+  "metadata": {
+    "enrichedAt": "2026-05-20T11:21:00Z",
+    "enrichedBy": "inventory/0.1.0",
+    "source": "github",
+    "modelFound": true,
+    "manufacturer": "Lenovo",
+    "modelGenericName": "ThinkPad X390 Yoga (type 20NQ)",
+    "touchscreenPotential": true,
+    "wwanCapableChassisKnown": false,
+    "simSlotPotential": false
+  },
+  "listing": {
+    "title": "Lenovo ThinkPad X390 Yoga - Core i5-8265U / 16GB LPDDR3 / 256GB NVMe SSD / Win10 Pro",
+    "subtitle": "13.3&quot; FHD Touchscreen &bull; 360&deg; convertible &bull; Backlit KB &bull; Win10 Pro 22H2",
+    "included": [
+      "Laptop only",
+      "Generic 65W USB-C AU Power adapter / charger"
+    ],
+    "shipping": {
+      "freePostLabel": "Free Parcel Post (Australia Post)",
+      "expressPostLabel": "Express Post (Australia Post)",
+      "expressPostFeeAUD": 23.00,
+      "localPickupAvailable": true,
+      "localPickupLocation": "Newtown, NSW"
+    }
+  }
+}

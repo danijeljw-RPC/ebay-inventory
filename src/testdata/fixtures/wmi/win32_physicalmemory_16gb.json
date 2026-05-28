@@ -1,0 +1,36 @@
+[
+  {
+    "BankLabel": "BANK 0",
+    "Capacity": 8589934592,
+    "ConfiguredClockSpeed": 2400,
+    "ConfiguredVoltage": 1200,
+    "DataWidth": 64,
+    "DeviceLocator": "ChannelA-DIMM0",
+    "FormFactor": 12,
+    "Manufacturer": "Samsung",
+    "MemoryType": 0,
+    "PartNumber": "M471A1K43CB1-CTD   ",
+    "SerialNumber": "1234ABCD",
+    "SMBIOSMemoryType": 26,
+    "Speed": 2400,
+    "Tag": "Physical Memory 0",
+    "TypeDetail": 128
+  },
+  {
+    "BankLabel": "BANK 2",
+    "Capacity": 8589934592,
+    "ConfiguredClockSpeed": 2400,
+    "ConfiguredVoltage": 1200,
+    "DataWidth": 64,
+    "DeviceLocator": "ChannelB-DIMM0",
+    "FormFactor": 12,
+    "Manufacturer": "SK Hynix",
+    "MemoryType": 0,
+    "PartNumber": "HMA81GS6AFR8N-UH   ",
+    "SerialNumber": "5678EFGH",
+    "SMBIOSMemoryType": 26,
+    "Speed": 2400,
+    "Tag": "Physical Memory 1",
+    "TypeDetail": 128
+  }
+]

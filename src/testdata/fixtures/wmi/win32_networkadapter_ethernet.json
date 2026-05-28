@@ -1,0 +1,8 @@
+{
+  "Name": "Intel(R) Ethernet Connection (4) I219-LM",
+  "Description": "Intel(R) Ethernet Connection (4) I219-LM",
+  "AdapterType": "Ethernet 802.3",
+  "AdapterTypeId": 0,
+  "PNPDeviceID": "PCI\\VEN_8086&DEV_15D7&SUBSYS_225017AA&REV_21\\3&11583659&0&FE",
+  "MaxSpeed": 1000000000
+}

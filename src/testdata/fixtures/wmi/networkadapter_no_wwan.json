@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "Intel(R) Wireless-AC 8265",
+    "Description": "Intel(R) Wireless-AC 8265",
+    "AdapterType": "Ethernet 802.3",
+    "MACAddress": "A4:C3:F0:11:22:33",
+    "NetConnectionID": "Wi-Fi"
+  },
+  {
+    "Name": "Intel(R) Ethernet Connection (4) I219-V",
+    "Description": "Intel(R) Ethernet Connection (4) I219-V",
+    "AdapterType": "Ethernet 802.3",
+    "MACAddress": "54:E1:AD:44:55:66",
+    "NetConnectionID": "Ethernet"
+  }
+]
