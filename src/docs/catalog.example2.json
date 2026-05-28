@@ -1,0 +1,118 @@
+{
+  "20T40027AU": {
+    "sku": "20T40027AU",
+    "machineType": "20T4",
+    "manufacturer": "Lenovo",
+    "modelGenericName": "ThinkPad P15s Gen 1 (type 20T4, 20T5)",
+    "family": "ThinkPad P15s Gen 1",
+    "series": "P Series",
+    "generation": 1,
+    "releasedYear": 2020,
+
+    "cpu": "Intel Core i5-10210U / i5-10310U / i7-10510U / i7-10610U / i7-10710U / i7-10810U",
+    "maxRamSlots": 1,
+    "maxRamGB": 48,
+    "ramType": "DDR4-2666 non-ECC (soldered + SO-DIMM)",
+    "storageSlots": 1,
+    "hasODD": false,
+
+    "displaySizes": [15.6],
+    "displayResolutions": ["1920x1080", "3840x2160"],
+    "screenBrightnessNits": "250 / 300 / 600",
+    "touchscreenPotential": true,
+
+    "wwanCapable": true,
+    "wwanCapableChassisKnown": true,
+    "wwanSlotType": "M.2 2242",
+    "simSlotPotential": true,
+
+    "dimensions": {
+      "widthCm": 36.58,
+      "depthCm": 24.8,
+      "heightCm": 1.91,
+      "widthIn": 14.40,
+      "depthIn": 9.76,
+      "heightIn": 0.75
+    },
+    "weight": {
+      "kg": 1.75,
+      "lbs": 3.86,
+      "notes": "Starting at 1.75 kg"
+    },
+
+    "legacyPorts": [
+      {
+        "enabled": true,
+        "name": "USB-C Thunderbolt 3",
+        "count": 1,
+        "notes": "Supports data transfer, Power Delivery and DisplayPort 1.2"
+      },
+      {
+        "enabled": true,
+        "name": "USB-C 3.2 Gen 1",
+        "count": 1,
+        "notes": "Supports data transfer, Power Delivery and DisplayPort 1.2"
+      },
+      {
+        "enabled": true,
+        "name": "USB-A 3.2 Gen 1",
+        "count": 2,
+        "notes": "One Always On"
+      },
+      {
+        "enabled": true,
+        "name": "HDMI 1.4b",
+        "count": 1
+      },
+      {
+        "enabled": true,
+        "name": "MicroSD Card Reader",
+        "count": 1
+      },
+      {
+        "enabled": true,
+        "name": "RJ-45 Ethernet",
+        "count": 1
+      },
+      {
+        "enabled": true,
+        "name": "3.5mm Combo Audio Jack",
+        "count": 1
+      },
+      {
+        "enabled": true,
+        "name": "Side Docking Connector",
+        "count": 1
+      },
+      {
+        "enabled": true,
+        "name": "Nano SIM Slot",
+        "count": 1,
+        "notes": "WWAN support models only"
+      },
+      {
+        "enabled": true,
+        "name": "Smart Card Reader",
+        "count": 1,
+        "notes": "Optional"
+      },
+      {
+        "enabled": true,
+        "name": "Kensington Security Slot",
+        "count": 1
+      },
+      {
+        "enabled": false,
+        "name": "SD Card Reader"
+      },
+      {
+        "enabled": false,
+        "name": "Mini DisplayPort"
+      }
+    ],
+
+    "psrefSource": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_P15s_Gen_1/ThinkPad_P15s_Gen_1_Spec.pdf",
+    "lastUpdated": "2026-05-29T00:00:00Z",
+    "metadataVersion": "1"
+  }
+}

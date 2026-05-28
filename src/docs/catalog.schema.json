@@ -1,0 +1,322 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/repasscloud/inventory/main/catalog.schema.json",
+  "title": "inventory catalog",
+  "description": "Schema for the inventory metadata catalog. Hosted on GitHub and consumed by the enrichment pipeline.",
+  "type": "object",
+  "required": ["schemaVersion", "models"],
+  "additionalProperties": false,
+
+  "properties": {
+
+    "schemaVersion": {
+      "type": "integer",
+      "description": "Catalog format version. Must be 1 for the current release.",
+      "enum": [1]
+    },
+
+    "generatedAt": {
+      "type": "string",
+      "description": "RFC3339 timestamp of when this catalog was generated or last updated.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "examples": ["2026-05-29T00:00:00Z"]
+    },
+
+    "models": {
+      "type": "object",
+      "description": "Map of full SKU strings to model metadata. Keys are Lenovo MTM part numbers (e.g. '21QTS0CM00').",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{6,12}$",
+        "description": "Full Lenovo SKU/MTM, uppercase alphanumeric, 6–12 characters."
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/ModelMetadata"
+      }
+    }
+
+  },
+
+  "definitions": {
+
+    "ModelMetadata": {
+      "type": "object",
+      "description": "PSREF-derived metadata for one specific machine SKU.",
+      "required": ["sku", "machineType", "manufacturer", "family", "wwanCapable"],
+      "additionalProperties": false,
+
+      "properties": {
+
+        "sku": {
+          "type": "string",
+          "description": "Full Lenovo MTM/SKU, must match the parent map key.",
+          "pattern": "^[A-Z0-9]{6,12}$",
+          "examples": ["21QTS0CM00", "20L9001MUS"]
+        },
+
+        "machineType": {
+          "type": "string",
+          "description": "First 4 characters of the SKU — the Lenovo machine type identifier.",
+          "pattern": "^[A-Z0-9]{4}$",
+          "examples": ["21QT", "20L9"]
+        },
+
+        "manufacturer": {
+          "type": "string",
+          "description": "OEM name. For this catalog, always 'Lenovo'.",
+          "examples": ["Lenovo"]
+        },
+
+        "modelGenericName": {
+          "type": "string",
+          "description": "Human-readable model identifier including type codes. Sourced from PSREF.",
+          "examples": ["ThinkPad P14s Gen 6 (type 21QT, 21QU)"]
+        },
+
+        "family": {
+          "type": "string",
+          "description": "Product family / short model name used in listing generation.",
+          "examples": ["ThinkPad P14s Gen 6", "ThinkPad T580"]
+        },
+
+        "series": {
+          "type": "string",
+          "description": "Lenovo product line series.",
+          "examples": ["P Series", "T Series", "X1 Series", "L Series", "E Series"]
+        },
+
+        "generation": {
+          "type": "integer",
+          "description": "Model generation number. 0 if not applicable.",
+          "minimum": 0
+        },
+
+        "releasedYear": {
+          "type": "integer",
+          "description": "Calendar year the model was released.",
+          "minimum": 2000,
+          "maximum": 2100
+        },
+
+        "cpu": {
+          "type": "string",
+          "description": "Default or baseline CPU option(s) as listed in PSREF.",
+          "examples": ["Intel Core Ultra 7 255H", "Intel Core i5-8250U / i7-8550U"]
+        },
+
+        "maxRamSlots": {
+          "type": "integer",
+          "description": "Number of physical RAM slots. Use 0 for fully soldered (no slots).",
+          "minimum": 0,
+          "maximum": 8
+        },
+
+        "maxRamGB": {
+          "type": "integer",
+          "description": "Maximum supported RAM in GB.",
+          "minimum": 1
+        },
+
+        "ramType": {
+          "type": "string",
+          "description": "RAM technology and speed from PSREF. Include 'soldered' if applicable.",
+          "examples": ["DDR5-5600 (soldered)", "DDR4-2400", "LPDDR4x-4266 (soldered)"]
+        },
+
+        "storageSlots": {
+          "type": "integer",
+          "description": "Number of M.2 storage slots.",
+          "minimum": 0,
+          "maximum": 4
+        },
+
+        "hasODD": {
+          "type": "boolean",
+          "description": "True if the model ships with an optical disc drive."
+        },
+
+        "displaySizes": {
+          "type": "array",
+          "description": "Available display diagonal sizes in inches. Most models have exactly one size.",
+          "items": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 22
+          },
+          "minItems": 1,
+          "examples": [[14.0], [15.6], [13.3, 14.0]]
+        },
+
+        "displayResolutions": {
+          "type": "array",
+          "description": "Available display resolutions in WIDTHxHEIGHT format.",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{3,4}x\\d{3,4}$"
+          },
+          "minItems": 1,
+          "examples": [["1920x1200"], ["1920x1080", "2560x1600"]]
+        },
+
+        "screenBrightnessNits": {
+          "type": "string",
+          "description": "Available brightness levels from PSREF, as a slash-separated string.",
+          "examples": ["300 / 400", "220 / 250 / 300", "400 / 500"]
+        },
+
+        "touchscreenPotential": {
+          "type": "boolean",
+          "description": "True if a touchscreen display option exists for this machine type."
+        },
+
+        "wwanCapable": {
+          "type": "boolean",
+          "description": "CRITICAL. True if the chassis has a WWAN M.2 slot and antenna connectors. Sourced from PSREF. Used for WWAN conflict detection during enrichment."
+        },
+
+        "wwanCapableChassisKnown": {
+          "type": "boolean",
+          "description": "Alias for wwanCapable. Preserved for legacy catalog compatibility. Set both fields to the same value."
+        },
+
+        "wwanSlotType": {
+          "type": "string",
+          "description": "M.2 form factor of the WWAN slot.",
+          "enum": ["M.2 2242", "M.2 2230", "M.2 3042", ""],
+          "examples": ["M.2 2242"]
+        },
+
+        "simSlotPotential": {
+          "type": "boolean",
+          "description": "True if the chassis has a SIM card tray (nano SIM). Usually matches wwanCapable."
+        },
+
+        "dimensions": {
+          "$ref": "#/definitions/CatalogDims"
+        },
+
+        "weight": {
+          "$ref": "#/definitions/CatalogWeight"
+        },
+
+        "legacyPorts": {
+          "type": "array",
+          "description": "Port list used by the HTML listing generator. Use 'enabled: false' to explicitly document absent ports (useful for buyers comparing models).",
+          "items": {
+            "$ref": "#/definitions/LegacyPort"
+          }
+        },
+
+        "ports": {
+          "type": "array",
+          "description": "Simple list of port names. Informational only — does not drive listing generation. Prefer legacyPorts for richer data.",
+          "items": {
+            "type": "string"
+          }
+        },
+
+        "brightnessNit": {
+          "type": "integer",
+          "description": "Single representative brightness value in nits. Use screenBrightnessNits for the full range string.",
+          "minimum": 50
+        },
+
+        "psrefSource": {
+          "type": "string",
+          "description": "URL to the Lenovo PSREF page this entry was sourced from, or 'manual' if entered by hand.",
+          "examples": [
+            "https://psref.lenovo.com/Search/Lenovo/ThinkPad_P14s_Gen_6",
+            "manual"
+          ]
+        },
+
+        "lastUpdated": {
+          "type": "string",
+          "description": "RFC3339 timestamp of when this entry was last updated.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+
+        "metadataVersion": {
+          "type": "string",
+          "description": "Free-form version string for the entry, for tracking changes.",
+          "examples": ["1", "2", "1.1"]
+        },
+
+        "yearOfRelease": {
+          "type": "integer",
+          "description": "Legacy alias for releasedYear. Set both or use releasedYear for new entries.",
+          "minimum": 2000,
+          "maximum": 2100
+        },
+
+        "dimensionsMM": {
+          "type": "string",
+          "description": "Dimensions as a freeform string in millimetres (legacy field). Prefer the structured 'dimensions' object.",
+          "examples": ["323 x 222 x 19.9 mm"]
+        },
+
+        "weightKg": {
+          "type": "number",
+          "description": "Weight in kg (simple numeric legacy field). Prefer the structured 'weight' object.",
+          "minimum": 0.5
+        }
+
+      }
+    },
+
+    "CatalogDims": {
+      "type": "object",
+      "description": "Physical dimensions of the machine.",
+      "additionalProperties": false,
+      "properties": {
+        "widthCm":  { "type": "number", "description": "Width in centimetres.",  "minimum": 10 },
+        "depthCm":  { "type": "number", "description": "Depth in centimetres.",  "minimum": 10 },
+        "heightCm": { "type": "number", "description": "Height in centimetres.", "minimum": 0.5 },
+        "widthIn":  { "type": "number", "description": "Width in inches.",       "minimum": 4 },
+        "depthIn":  { "type": "number", "description": "Depth in inches.",       "minimum": 4 },
+        "heightIn": { "type": "number", "description": "Height in inches.",      "minimum": 0.1 }
+      }
+    },
+
+    "CatalogWeight": {
+      "type": "object",
+      "description": "Weight of the machine.",
+      "additionalProperties": false,
+      "required": ["kg"],
+      "properties": {
+        "kg":    { "type": "number", "description": "Weight in kilograms.", "minimum": 0.5 },
+        "lbs":   { "type": "number", "description": "Weight in pounds.",    "minimum": 1 },
+        "notes": { "type": "string", "description": "Qualifier note, e.g. 'Starting at X kg for base config'." }
+      }
+    },
+
+    "LegacyPort": {
+      "type": "object",
+      "description": "A port or connectivity feature entry used by the listing generator.",
+      "required": ["enabled", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "True if the port is present on this SKU. False entries are rendered as 'not included' in listings."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the port or feature.",
+          "examples": ["USB-C Thunderbolt 4", "RJ-45 Ethernet", "SD Card Reader"]
+        },
+        "count": {
+          "type": "integer",
+          "description": "Number of ports of this type.",
+          "minimum": 1
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional qualifier, e.g. 'Supports charging and DisplayPort' or 'WWAN option only'."
+        }
+      }
+    }
+
+  }
+}

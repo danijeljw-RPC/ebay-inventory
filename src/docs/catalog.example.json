@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-05-29T00:00:00Z",
+
+  "models": {
+
+    "21QTS0CM00": {
+      "sku": "21QTS0CM00",
+      "machineType": "21QT",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "ThinkPad P14s Gen 6 (type 21QT, 21QU)",
+      "family": "ThinkPad P14s Gen 6",
+      "series": "P Series",
+      "generation": 6,
+      "releasedYear": 2024,
+
+      "cpu": "Intel Core Ultra 7 255H",
+      "maxRamSlots": 0,
+      "maxRamGB": 64,
+      "ramType": "DDR5-5600 (soldered)",
+      "storageSlots": 1,
+      "hasODD": false,
+
+      "displaySizes": [14.0],
+      "displayResolutions": ["1920x1200", "2880x1800"],
+      "screenBrightnessNits": "300 / 400",
+      "touchscreenPotential": true,
+
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "wwanSlotType": "M.2 2242",
+      "simSlotPotential": true,
+
+      "dimensions": {
+        "widthCm": 32.3,
+        "depthCm": 22.2,
+        "heightCm": 1.99,
+        "widthIn": 12.72,
+        "depthIn": 8.74,
+        "heightIn": 0.78
+      },
+      "weight": {
+        "kg": 1.55,
+        "lbs": 3.42,
+        "notes": "Starting at 1.55 kg for Intel Arc Pro 140T config"
+      },
+
+      "legacyPorts": [
+        { "enabled": true,  "name": "USB-C Thunderbolt 4",          "count": 2, "notes": "Supports charging, DisplayPort, data" },
+        { "enabled": true,  "name": "USB-A 3.2 Gen 1",              "count": 2 },
+        { "enabled": true,  "name": "HDMI 2.1",                     "count": 1 },
+        { "enabled": true,  "name": "3.5mm Combo Audio Jack",        "count": 1 },
+        { "enabled": true,  "name": "Nano SIM Slot",                 "count": 1, "notes": "WWAN option only" },
+        { "enabled": false, "name": "SD Card Reader" },
+        { "enabled": false, "name": "RJ-45 Ethernet" }
+      ],
+
+      "psrefSource": "https://psref.lenovo.com/Search/Lenovo/ThinkPad_P14s_Gen_6",
+      "lastUpdated": "2026-05-29T00:00:00Z",
+      "metadataVersion": "1"
+    },
+
+    "20L9001MUS": {
+      "sku": "20L9001MUS",
+      "machineType": "20L9",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "T580 ThinkPad (type 20L9, 20LA)",
+      "family": "ThinkPad T580",
+      "series": "T Series",
+      "generation": 0,
+      "releasedYear": 2018,
+
+      "cpu": "Intel Core i5-8250U / i7-8550U / i7-8750H",
+      "maxRamSlots": 2,
+      "maxRamGB": 32,
+      "ramType": "DDR4-2400",
+      "storageSlots": 2,
+      "hasODD": false,
+
+      "displaySizes": [15.6],
+      "displayResolutions": ["1920x1080"],
+      "screenBrightnessNits": "220 / 250 / 300",
+      "touchscreenPotential": true,
+
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "wwanSlotType": "M.2 2242",
+      "simSlotPotential": true,
+
+      "dimensions": {
+        "widthCm": 36.58,
+        "depthCm": 25.28,
+        "heightCm": 2.02,
+        "widthIn": 14.4,
+        "depthIn": 9.95,
+        "heightIn": 0.80
+      },
+      "weight": {
+        "kg": 1.95,
+        "lbs": 4.29,
+        "notes": "Starting at 1.95 kg for integrated graphics model"
+      },
+
+      "legacyPorts": [
+        { "enabled": true,  "name": "USB-C Thunderbolt 3",          "count": 2, "notes": "Supports charging and DisplayPort" },
+        { "enabled": true,  "name": "USB-A 3.1 Gen 1",              "count": 2 },
+        { "enabled": true,  "name": "HDMI 1.4b",                    "count": 1 },
+        { "enabled": true,  "name": "SD Card Reader",               "count": 1, "notes": "Full-size SD" },
+        { "enabled": true,  "name": "RJ-45 Ethernet",               "count": 1 },
+        { "enabled": true,  "name": "3.5mm Combo Audio Jack",       "count": 1 },
+        { "enabled": true,  "name": "Nano SIM Slot",                "count": 1, "notes": "WWAN option only" },
+        { "enabled": false, "name": "Mini DisplayPort" }
+      ],
+
+      "psrefSource": "https://psref.lenovo.com/Search/Lenovo/ThinkPad_T580",
+      "lastUpdated": "2026-05-29T00:00:00Z",
+      "metadataVersion": "1"
+    },
+
+    "20XW001CAU": {
+      "sku": "20XW001CAU",
+      "machineType": "20XW",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "X1 Carbon 9th Gen ThinkPad (type 20XW, 20XX)",
+      "family": "ThinkPad X1 Carbon Gen 9",
+      "series": "X1 Series",
+      "generation": 9,
+      "releasedYear": 2021,
+
+      "cpu": "Intel Core i5-1135G7 / i7-1165G7 / i7-1185G7",
+      "maxRamSlots": 0,
+      "maxRamGB": 32,
+      "ramType": "LPDDR4x-4266 (soldered)",
+      "storageSlots": 1,
+      "hasODD": false,
+
+      "displaySizes": [14.0],
+      "displayResolutions": ["1920x1200", "2560x1600", "3840x2400"],
+      "screenBrightnessNits": "400 / 500",
+      "touchscreenPotential": false,
+
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "wwanSlotType": "M.2 2242",
+      "simSlotPotential": true,
+
+      "dimensions": {
+        "widthCm": 32.3,
+        "depthCm": 22.1,
+        "heightCm": 1.49,
+        "widthIn": 12.72,
+        "depthIn": 8.70,
+        "heightIn": 0.587
+      },
+      "weight": {
+        "kg": 1.13,
+        "lbs": 2.48,
+        "notes": "Starting at 1.13 kg"
+      },
+
+      "legacyPorts": [
+        { "enabled": true,  "name": "USB-C Thunderbolt 4",          "count": 2, "notes": "Supports charging, DisplayPort, data" },
+        { "enabled": true,  "name": "USB-A 3.2 Gen 1",              "count": 2 },
+        { "enabled": true,  "name": "HDMI 2.0",                     "count": 1 },
+        { "enabled": true,  "name": "3.5mm Combo Audio Jack",       "count": 1 },
+        { "enabled": true,  "name": "Nano SIM Slot",                "count": 1, "notes": "WWAN option only" },
+        { "enabled": false, "name": "SD Card Reader" },
+        { "enabled": false, "name": "RJ-45 Ethernet" }
+      ],
+
+      "psrefSource": "https://psref.lenovo.com/Search/Lenovo/ThinkPad_X1_Carbon_Gen_9",
+      "lastUpdated": "2026-05-29T00:00:00Z",
+      "metadataVersion": "1"
+    },
+
+    "20S6S0WU00": {
+      "sku": "20S6S0WU00",
+      "machineType": "20S6",
+      "manufacturer": "Lenovo",
+      "modelGenericName": "T15 Gen 1 ThinkPad (type 20S6, 20S7)",
+      "family": "ThinkPad T15 Gen 1",
+      "series": "T Series",
+      "generation": 1,
+      "releasedYear": 2020,
+
+      "cpu": "Intel Core i5-10210U / i7-10510U",
+      "maxRamSlots": 2,
+      "maxRamGB": 48,
+      "ramType": "DDR4-2666",
+      "storageSlots": 2,
+      "hasODD": false,
+
+      "displaySizes": [15.6],
+      "displayResolutions": ["1920x1080"],
+      "screenBrightnessNits": "250 / 300 / 500",
+      "touchscreenPotential": true,
+
+      "wwanCapable": true,
+      "wwanCapableChassisKnown": true,
+      "wwanSlotType": "M.2 2242",
+      "simSlotPotential": true,
+
+      "dimensions": {
+        "widthCm": 36.65,
+        "depthCm": 25.28,
+        "heightCm": 1.99,
+        "widthIn": 14.43,
+        "depthIn": 9.95,
+        "heightIn": 0.785
+      },
+      "weight": {
+        "kg": 1.84,
+        "lbs": 4.05,
+        "notes": "Starting at 1.84 kg"
+      },
+
+      "legacyPorts": [
+        { "enabled": true,  "name": "USB-C Thunderbolt 3",          "count": 2 },
+        { "enabled": true,  "name": "USB-A 3.2 Gen 1",              "count": 2 },
+        { "enabled": true,  "name": "HDMI 2.0",                     "count": 1 },
+        { "enabled": true,  "name": "SD Card Reader",               "count": 1, "notes": "Full-size SD" },
+        { "enabled": true,  "name": "RJ-45 Ethernet",               "count": 1 },
+        { "enabled": true,  "name": "3.5mm Combo Audio Jack",       "count": 1 },
+        { "enabled": true,  "name": "Nano SIM Slot",                "count": 1, "notes": "WWAN option only" }
+      ],
+
+      "psrefSource": "https://psref.lenovo.com/Search/Lenovo/ThinkPad_T15_Gen_1",
+      "lastUpdated": "2026-05-29T00:00:00Z",
+      "metadataVersion": "1"
+    }
+
+  }
+}

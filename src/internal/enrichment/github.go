@@ -11,7 +11,7 @@ import (
 )
 
 // DefaultCatalogURL is the raw GitHub URL for the config.json catalog.
-const DefaultCatalogURL = "https://raw.githubusercontent.com/repasscloud/inventory/main/config.json"
+const DefaultCatalogURL = "https://raw.githubusercontent.com/danijeljw-RPC/ebay-inventory/main/config.json"
 
 // FetchCatalog downloads the catalog JSON from a GitHub raw URL.
 // Uses GITHUB_TOKEN environment variable if available.
