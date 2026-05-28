@@ -297,13 +297,40 @@ After capturing, you can add or refresh metadata without recapturing:
 .\inventory.exe enrich PF26X6RQ.json
 ```
 
-This updates the `metadata` section of the JSON in place and overwrites the file.
+This fetches the catalog from GitHub (or local cache), looks up the machine SKU, and updates the `metadata` section of the JSON in place.
 
-To write to a different file:
+To write to a different file instead of overwriting the input:
 
 ```powershell
 .\inventory.exe enrich PF26X6RQ.json --out PF26X6RQ-enriched.json
 ```
+
+To use a local catalog file instead of fetching from GitHub:
+
+```powershell
+.\inventory.exe enrich PF26X6RQ.json --catalog .\catalog.json
+```
+
+### Catalog configuration
+
+| Source | Details |
+|--------|---------|
+| Default remote URL | `https://raw.githubusercontent.com/danijeljw-RPC/ebay-inventory/main/catalog.json` |
+| Local cache (auto) | Windows: `%USERPROFILE%\.inventory\catalog.json` / macOS: `~/.inventory/catalog.json` |
+| `--catalog <path>` | Use a specific local catalog file (skips network fetch) |
+| `GITHUB_TOKEN` env var | Set to avoid GitHub rate-limiting on catalog fetch |
+
+### If the SKU is not in the catalog
+
+```
+WARNING: No catalog metadata found for SKU "21QTS0CM00".
+Catalog source: https://raw.githubusercontent.com/danijeljw-RPC/ebay-inventory/main/catalog.json
+
+Add an entry to the catalog and re-run:
+  inventory enrich PF62FA4J.json
+```
+
+The JSON file is **not modified** when no metadata is found. Add the entry to the catalog, then re-run `enrich`.
 
 ---
 

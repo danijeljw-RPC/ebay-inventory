@@ -10,8 +10,8 @@ import (
 	"time"
 )
 
-// DefaultCatalogURL is the raw GitHub URL for the config.json catalog.
-const DefaultCatalogURL = "https://raw.githubusercontent.com/danijeljw-RPC/ebay-inventory/main/config.json"
+// DefaultCatalogURL is the raw GitHub URL for the catalog.json catalog.
+const DefaultCatalogURL = "https://raw.githubusercontent.com/danijeljw-RPC/ebay-inventory/main/catalog.json"
 
 // FetchCatalog downloads the catalog JSON from a GitHub raw URL.
 // Uses GITHUB_TOKEN environment variable if available.
