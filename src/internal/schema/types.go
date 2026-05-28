@@ -505,7 +505,7 @@ func DefaultShipping() ShippingInfo {
 	return ShippingInfo{
 		FreePostLabel:        "Free Parcel Post (Australia Post)",
 		ExpressPostLabel:     "Express Post (Australia Post)",
-		ExpressPostFeeAUD:    23.00,
+		ExpressPostFeeAUD:    10.00,
 		LocalPickupAvailable: true,
 		LocalPickupLocation:  "Newtown, NSW",
 	}

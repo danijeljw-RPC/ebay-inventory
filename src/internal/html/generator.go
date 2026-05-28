@@ -73,7 +73,10 @@ func buildTokens(root *schema.ListingRoot) map[string]string {
 		"{{FEATURE_HIGHLIGHTS}}":       buildFeatureHighlights(root),
 		"{{FEATURE_HIGHLIGHTS_SECTION}}": buildFeatureHighlightsSection(root),
 		"{{BATTERY_SECTION}}":          buildBatterySection(root),
+		"{{PORTS_SECTION}}":            buildPortsSection(root),
 		"{{CONDITION_SECTION}}":        buildConditionSection(root),
+		"{{CONDITION_GUIDE}}":          buildConditionGuide(),
+		"{{SELLER_NOTES}}":             buildSellerNotes(),
 	}
 
 	// Shipping
@@ -376,6 +379,17 @@ func buildFeatureHighlightsSection(root *schema.ListingRoot) string {
 </div>`
 }
 
+// formatMWh formats an mWh integer with a thousands separator (e.g. 49120 → "49,120").
+// Handles values up to 999,999 mWh, covering all practical laptop battery capacities.
+func formatMWh(mWh int) string {
+	s := fmt.Sprintf("%d", mWh)
+	if len(s) > 3 {
+		pos := len(s) - 3
+		return s[:pos] + "," + s[pos:]
+	}
+	return s
+}
+
 // buildBatterySection generates the battery section HTML.
 // Returns empty string for desktops (battery not present).
 func buildBatterySection(root *schema.ListingRoot) string {
@@ -392,8 +406,14 @@ func buildBatterySection(root *schema.ListingRoot) string {
 		}
 	}
 
+	if b.FullChargeCapacitymWh > 0 {
+		addRow("Full charge capacity", fmt.Sprintf("%s mWh", formatMWh(b.FullChargeCapacitymWh)))
+	}
+	if b.DesignCapacitymWh > 0 {
+		addRow("Design capacity", fmt.Sprintf("%s mWh", formatMWh(b.DesignCapacitymWh)))
+	}
 	if b.HealthPct > 0 {
-		addRow("Battery health", fmt.Sprintf("%.0f%% (estimated)", b.HealthPct))
+		addRow("Battery health", fmt.Sprintf("%.1f%% of design capacity", b.HealthPct))
 	}
 	if b.CycleCount > 0 {
 		addRow("Cycle count", fmt.Sprintf("~%d", b.CycleCount))
@@ -426,7 +446,44 @@ func buildBatterySection(root *schema.ListingRoot) string {
 %s%s</div>`, tableHTML, notesHTML)
 }
 
+// buildPortsSection generates the ports and connectivity section HTML.
+// Returns empty string when no enabled ports are available from catalog metadata.
+func buildPortsSection(root *schema.ListingRoot) string {
+	ports := root.Metadata.Ports
+	if len(ports) == 0 {
+		return ""
+	}
+
+	var rows []string
+	for _, p := range ports {
+		if !p.Enabled {
+			continue
+		}
+		countStr := ""
+		if p.Count >= 1 {
+			countStr = fmt.Sprintf("&times;%d", p.Count)
+		}
+		nameVal := htmlEscape(p.Name)
+		if p.Notes != "" {
+			nameVal += fmt.Sprintf(` <em>(%s)</em>`, htmlEscape(p.Notes))
+		}
+		rows = append(rows, fmt.Sprintf(`<tr><td>%s</td><td>%s</td></tr>`, nameVal, countStr))
+	}
+
+	if len(rows) == 0 {
+		return ""
+	}
+
+	return `<div class="spec-section">
+<h2>Ports &amp; Connectivity</h2>
+<table>
+` + strings.Join(rows, "\n") + `
+</table>
+</div>`
+}
+
 // buildConditionSection generates the condition section with grade badge and per-part table.
+// All condition parts are always rendered when part data is present.
 func buildConditionSection(root *schema.ListingRoot) string {
 	c := root.Condition
 	grade := conditionDisplayLabel(c.Grade)
@@ -440,31 +497,20 @@ func buildConditionSection(root *schema.ListingRoot) string {
 	out.WriteString("<h2>Condition</h2>\n")
 	out.WriteString(fmt.Sprintf("<p>Overall condition: %s</p>\n", badge))
 
-	// Per-part table only if any part differs from overall
+	// Per-part table — always rendered when part data is present
 	if c.Parts.Lid != "" {
-		anyDiffers := c.Parts.Lid != c.Grade ||
-			c.Parts.Back != c.Grade ||
-			c.Parts.Sides != c.Grade ||
-			c.Parts.Keyboard != c.Grade ||
-			c.Parts.Trackpad != c.Grade ||
-			c.Parts.Screen != c.Grade
-
-		if anyDiffers {
-			out.WriteString("<table>\n")
-			writePartRow := func(label string, g schema.ConditionGrade) {
-				if g != c.Grade {
-					out.WriteString(fmt.Sprintf(`<tr><td>%s</td><td>%s</td></tr>`+"\n",
-						htmlEscape(label), htmlEscape(conditionDisplayLabel(g))))
-				}
-			}
-			writePartRow("Lid", c.Parts.Lid)
-			writePartRow("Bottom cover", c.Parts.Back)
-			writePartRow("Sides / edges", c.Parts.Sides)
-			writePartRow("Keyboard", c.Parts.Keyboard)
-			writePartRow("Trackpad", c.Parts.Trackpad)
-			writePartRow("Screen", c.Parts.Screen)
-			out.WriteString("</table>\n")
+		out.WriteString("<table>\n")
+		writePartRow := func(label string, g schema.ConditionGrade) {
+			out.WriteString(fmt.Sprintf(`<tr><td>%s</td><td>%s</td></tr>`+"\n",
+				htmlEscape(label), htmlEscape(conditionDisplayLabel(g))))
 		}
+		writePartRow("Lid", c.Parts.Lid)
+		writePartRow("Bottom cover", c.Parts.Back)
+		writePartRow("Sides / edges", c.Parts.Sides)
+		writePartRow("Keyboard", c.Parts.Keyboard)
+		writePartRow("Trackpad", c.Parts.Trackpad)
+		writePartRow("Screen", c.Parts.Screen)
+		out.WriteString("</table>\n")
 	}
 
 	if c.Note != "" {
@@ -476,6 +522,32 @@ func buildConditionSection(root *schema.ListingRoot) string {
 	out.WriteString("\n</div>")
 
 	return out.String()
+}
+
+// buildConditionGuide returns the static condition guide HTML section.
+func buildConditionGuide() string {
+	return `<div class="spec-section">
+<h2>Condition Guide</h2>
+<p>I use these terms consistently across my listings, based on cosmetic condition only (not performance), unless stated otherwise.</p>
+<table>
+<tr><td><strong>Excellent</strong></td><td>Looks near-new. No obvious marks; at most tiny hairline signs of handling.</td></tr>
+<tr><td><strong>Very Good</strong></td><td>Clean overall. If any wear exists, it&#39;s minor and hard to notice at normal viewing distance.</td></tr>
+<tr><td><strong>Good</strong></td><td>Visible wear such as light scratches/scuffs, small nicks, or minor shine on touch areas. For example, small paint chips or marks around logos, depending on severity.</td></tr>
+<tr><td><strong>Fair</strong></td><td>Obvious cosmetic wear: heavier scratches, multiple chips, dents, or noticeable paint loss. Fully functional but clearly used.</td></tr>
+<tr><td><strong>For Parts / Not Working</strong></td><td>Sold as-is for parts or repair. Not fully functional, incomplete, or untested. Cosmetic condition may vary significantly. No returns.</td></tr>
+</table>
+</div>`
+}
+
+// buildSellerNotes returns the static seller notes HTML section.
+func buildSellerNotes() string {
+	return `<div class="spec-section">
+<h2>Notes</h2>
+<ul class="included">
+<li>Windows is activated with an OEM license. Changes to Windows activation status depend on your Microsoft account/licensing and are not guaranteed.</li>
+<li>Photos form part of the description.</li>
+</ul>
+</div>`
 }
 
 // buildWWANSection generates the WWAN HTML section.

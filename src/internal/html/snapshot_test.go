@@ -318,7 +318,7 @@ func TestSnapshot_BatteryDegraded(t *testing.T) {
 	out, _ := html.Generate(root, html.GenerateOptions{})
 	// Battery health < 50% — should show replacement warning
 	assert.Contains(t, out, "Battery replacement strongly recommended")
-	assert.Contains(t, out, "48%")
+	assert.Contains(t, out, "48.0%")
 }
 
 func TestSnapshot_StorageNVMe(t *testing.T) {

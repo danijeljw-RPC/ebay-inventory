@@ -193,3 +193,174 @@ func TestGenerate_XSSEscape(t *testing.T) {
 	assert.NotContains(t, out, "<script>", "user data must be HTML-escaped")
 	assert.Contains(t, out, "&lt;script&gt;", "script tag must be escaped")
 }
+
+// TestGenerate_BatteryCapacityFields verifies that full charge and design capacity
+// are included in HTML when present in the data model.
+func TestGenerate_BatteryCapacityFields(t *testing.T) {
+	root := buildTestRoot()
+	root.Hardware.Battery = schema.BatteryInfo{
+		Present:               true,
+		DesignCapacitymWh:     52500,
+		FullChargeCapacitymWh: 49120,
+		HealthPct:             93.6,
+		CycleCount:            55,
+		Chemistry:             "LIon",
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "49,120 mWh", "full charge capacity must appear formatted")
+	assert.Contains(t, out, "52,500 mWh", "design capacity must appear formatted")
+	assert.Contains(t, out, "93.6%", "health percentage must appear")
+	assert.Contains(t, out, "of design capacity", "health label must reference design capacity")
+}
+
+// TestGenerate_BatteryHealthCalculation verifies the health percentage display formula.
+func TestGenerate_BatteryHealthCalculation(t *testing.T) {
+	root := buildTestRoot()
+	root.Hardware.Battery = schema.BatteryInfo{
+		Present:               true,
+		DesignCapacitymWh:     24000,
+		FullChargeCapacitymWh: 20400,
+		HealthPct:             85.0,
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "85.0%", "health must render with one decimal place")
+	assert.Contains(t, out, "20,400 mWh", "full charge capacity must appear")
+	assert.Contains(t, out, "24,000 mWh", "design capacity must appear")
+}
+
+// TestGenerate_BatteryNullCapacity verifies that missing capacity values do not
+// produce a misleading display (no invented mWh values).
+func TestGenerate_BatteryNullCapacity(t *testing.T) {
+	root := buildTestRoot()
+	root.Hardware.Battery = schema.BatteryInfo{
+		Present:  true,
+		HealthPct: 0,
+		CycleCount: 0,
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.NotContains(t, out, "mWh", "no mWh value should appear when capacity is zero")
+}
+
+// TestGenerate_PortsFromCatalog verifies that enabled ports from catalog metadata
+// are included in the generated HTML.
+func TestGenerate_PortsFromCatalog(t *testing.T) {
+	root := buildTestRoot()
+	root.Metadata.Ports = []schema.PortOption{
+		{Enabled: true, Name: "USB-C Thunderbolt 3", Count: 1, Notes: "Supports data transfer and DisplayPort"},
+		{Enabled: true, Name: "USB-A 3.2 Gen 1", Count: 2},
+		{Enabled: false, Name: "SD Card Reader"},
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "USB-C Thunderbolt 3", "enabled port must appear")
+	assert.Contains(t, out, "USB-A 3.2 Gen 1", "enabled port must appear")
+	assert.Contains(t, out, "Ports &amp; Connectivity", "ports section heading must appear")
+	assert.NotContains(t, out, "SD Card Reader", "disabled port must not appear in ports section")
+}
+
+// TestGenerate_NoPortsSection verifies that when no ports are available, the ports
+// section is omitted entirely.
+func TestGenerate_NoPortsSection(t *testing.T) {
+	root := buildTestRoot()
+	root.Metadata.Ports = nil
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.NotContains(t, out, "Ports &amp; Connectivity", "ports section must not appear when no ports")
+}
+
+// TestGenerate_PortCountRendered verifies port count (×N) is rendered.
+func TestGenerate_PortCountRendered(t *testing.T) {
+	root := buildTestRoot()
+	root.Metadata.Ports = []schema.PortOption{
+		{Enabled: true, Name: "USB-A 3.2 Gen 1", Count: 2},
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "&times;2", "port count must render as ×2")
+}
+
+// TestGenerate_SellerNotesPresent verifies that automatic seller notes appear in HTML.
+func TestGenerate_SellerNotesPresent(t *testing.T) {
+	root := buildTestRoot()
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "Windows is activated with an OEM license",
+		"OEM license note must appear automatically")
+	assert.Contains(t, out, "Photos form part of the description",
+		"photos note must appear automatically")
+	assert.Contains(t, out, "Microsoft account/licensing",
+		"Microsoft account note must appear with correct spelling")
+}
+
+// TestGenerate_ShippingExpressTen verifies that Australia Post Express shipping is $10.
+func TestGenerate_ShippingExpressTen(t *testing.T) {
+	root := buildTestRoot()
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "10.00", "express shipping must be $10.00")
+	assert.NotContains(t, out, "23.00", "express shipping must not be $23.00")
+}
+
+// TestGenerate_DefaultShippingExpressTen verifies the default shipping constant is $10.
+func TestGenerate_DefaultShippingExpressTen(t *testing.T) {
+	shipping := schema.DefaultShipping()
+	assert.Equal(t, 10.00, shipping.ExpressPostFeeAUD, "default express post fee must be $10.00")
+}
+
+// TestGenerate_AllConditionPartsRendered verifies that every condition part appears in
+// the condition box even when all parts are rated Excellent (identical to overall grade).
+func TestGenerate_AllConditionPartsRendered(t *testing.T) {
+	root := buildTestRoot()
+	root.Condition = schema.Condition{
+		Grade: schema.ConditionGradeExcellent,
+		Parts: schema.ConditionParts{
+			Lid:      schema.ConditionGradeExcellent,
+			Back:     schema.ConditionGradeExcellent,
+			Sides:    schema.ConditionGradeExcellent,
+			Keyboard: schema.ConditionGradeExcellent,
+			Trackpad: schema.ConditionGradeExcellent,
+			Screen:   schema.ConditionGradeExcellent,
+		},
+	}
+
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	// All six parts must appear even though all are Excellent
+	assert.Contains(t, out, "Lid", "Lid must appear in condition box")
+	assert.Contains(t, out, "Bottom cover", "Bottom cover must appear in condition box")
+	assert.Contains(t, out, "Sides / edges", "Sides must appear in condition box")
+	assert.Contains(t, out, "Keyboard", "Keyboard must appear in condition box")
+	assert.Contains(t, out, "Trackpad", "Trackpad must appear in condition box")
+	assert.Contains(t, out, "Screen", "Screen must appear in condition box")
+}
+
+// TestGenerate_ConditionGuidePresent verifies that the condition guide section appears in HTML.
+func TestGenerate_ConditionGuidePresent(t *testing.T) {
+	root := buildTestRoot()
+	out, err := html.Generate(root, html.GenerateOptions{})
+	require.NoError(t, err)
+
+	assert.Contains(t, out, "Condition Guide", "condition guide heading must appear")
+	assert.Contains(t, out, "Excellent", "Excellent grade must be defined")
+	assert.Contains(t, out, "Very Good", "Very Good grade must be defined")
+	assert.Contains(t, out, "For Parts / Not Working", "For Parts grade must be defined")
+	assert.Contains(t, out, "cosmetic condition only", "condition guide explanation must appear")
+}
