@@ -10,7 +10,8 @@ const CurrentSchemaVersion = 1
 const ToolName = "inventory"
 
 // ToolVersion is the current version of this tool binary.
-const ToolVersion = "0.1.0"
+// Declared as var so the release workflow can override it via -ldflags.
+var ToolVersion = "0.1.0"
 
 // ---------------------------------------------------------------------------
 // Enums

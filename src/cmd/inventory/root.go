@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/repasscloud/inventory/internal/logging"
+	"github.com/repasscloud/inventory/internal/schema"
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
 )
@@ -27,7 +28,7 @@ func newRootCmd() *cobra.Command {
 eBay-ready HTML listings from the captured JSON.
 
 This tool replaces PcDumpTool, PcInventoryTool, and eBayListingGenerator.`,
-		Version: "0.1.0",
+		Version: schema.ToolVersion,
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 			var err error
 			globalLogger, err = logging.New(rootFlags.verbose)

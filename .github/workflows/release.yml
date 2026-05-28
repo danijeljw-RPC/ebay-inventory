@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and Release (Windows)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify tagged commit is on main
+        run: |
+          git fetch origin main --depth=1
+          if git merge-base --is-ancestor "$GITHUB_SHA" "origin/main"; then
+            echo "Tagged commit is on main. Proceeding."
+          else
+            echo "ERROR: Tagged commit is not reachable from origin/main. Refusing to release."
+            exit 1
+          fi
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: src/go.sum
+
+      - name: Run tests
+        working-directory: src
+        run: go test ./...
+
+      - name: Set build metadata
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARTIFACT_BASE="inventory-windows-x64-${GITHUB_REF_NAME}"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "ARTIFACT_BASE=${ARTIFACT_BASE}" >> "$GITHUB_ENV"
+
+      - name: Build Windows executable
+        env:
+          GOOS: windows
+          GOARCH: amd64
+        run: |
+          mkdir -p dist
+          cd src
+          go build \
+            -ldflags "-X 'github.com/repasscloud/inventory/internal/schema.ToolVersion=${{ env.VERSION }}'" \
+            -o ../dist/inventory.exe \
+            ./cmd/inventory/
+
+      - name: Package artifact
+        run: |
+          cd dist
+          zip "${{ env.ARTIFACT_BASE }}.zip" inventory.exe
+
+      - name: Generate SHA256 checksum
+        run: |
+          cd dist
+          sha256sum "${{ env.ARTIFACT_BASE }}.zip" > "${{ env.ARTIFACT_BASE }}.zip.sha256"
+
+      - name: Create release notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ARTIFACT_BASE_VAL="${{ env.ARTIFACT_BASE }}"
+          SHA256_LINE=$(cat "dist/${ARTIFACT_BASE_VAL}.zip.sha256")
+          RELEASE_DATE=$(date -u '+%Y-%m-%d')
+
+          # Extract changelog notes for this tag.
+          # Matches headings like "## v0.3.0" or "## v0.3.0 - 2026-05-29".
+          ESCAPED_TAG=$(printf '%s' "$TAG" | sed 's/\./\\./g')
+          NOTES=$(awk "/^## ${ESCAPED_TAG}( |-|$)/{found=1; next} found && /^## v/{exit} found{print}" CHANGELOG.md)
+          if [ -z "$(printf '%s' "$NOTES" | tr -d '[:space:]')" ]; then
+            NOTES="No detailed changelog entries were found for this version."
+          fi
+
+          {
+            printf '# %s\n\n' "$TAG"
+            printf 'Released on %s.\n\n' "$RELEASE_DATE"
+            printf '## Windows build\n\n'
+            printf 'Artifact:\n\n'
+            printf '    %s.zip\n\n' "$ARTIFACT_BASE_VAL"
+            printf 'SHA256:\n\n'
+            printf '```text\n'
+            printf '%s\n' "$SHA256_LINE"
+            printf '```\n\n'
+            printf '## Changes\n\n'
+            printf '%s\n' "$NOTES"
+          } > release_notes.md
+
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release_notes.md \
+            "dist/${{ env.ARTIFACT_BASE }}.zip" \
+            "dist/${{ env.ARTIFACT_BASE }}.zip.sha256"
